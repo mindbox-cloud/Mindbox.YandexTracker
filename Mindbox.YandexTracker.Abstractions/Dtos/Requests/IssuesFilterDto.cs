@@ -110,6 +110,11 @@ public sealed record IssuesFilterDto
 	/// </summary>
 	public IReadOnlyCollection<string>? PreviousStatus { get; init; }
 
+	/// <summary>
+	/// Поиск по ключу или задаче.
+	/// </summary>
+	public string? KeyOrSummary { get; init; }
+
 	public override int GetHashCode()
 	{
 		var hashCodePart1 = HashCode.Combine(

@@ -18,5 +18,7 @@ public sealed record GetIssuesByFilterRequest
 {
 	public required IssuesFilterDto Filter { get; init; }
 
-	public string? Order { get; init; }
+	public string? OrderBy { get; init; }
+
+	public bool OrderAsc { get; set; } = true;
 }

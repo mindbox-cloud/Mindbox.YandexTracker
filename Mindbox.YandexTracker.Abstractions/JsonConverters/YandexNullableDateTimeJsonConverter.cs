@@ -35,7 +35,7 @@ internal class YandexNullableDateTimeJsonConverter : JsonConverter<DateTime?>
 				dateString,
 				YandexTrackerConstants.DateTimeFormat,
 				CultureInfo.InvariantCulture,
-				DateTimeStyles.None, out DateTime date))
+				DateTimeStyles.None, out var date))
 		{
 			return date;
 		}

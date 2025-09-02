@@ -33,7 +33,7 @@ namespace Mindbox.YandexTracker;
 public sealed class YandexTrackerClient : IYandexTrackerClient
 {
 	private const string TotalPageHeaderName = "X-Total-Pages";
-
+	private const string TotalItemHeaderName = "X-Total-Count";
 	/// <summary>
 	/// Представляет настройки пагинации по умолчанию, которые применяются в случаях,
 	/// когда параметры пагинации не были переданы в текущем запросе и не указаны в конфигурации.
@@ -64,7 +64,12 @@ public sealed class YandexTrackerClient : IYandexTrackerClient
 				"Mindbox.YandexTrackerClient",
 				Assembly.GetExecutingAssembly().GetName().Version!.ToString()));
 		httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("OAuth", options.OAuthToken);
-		httpClient.DefaultRequestHeaders.Add("X-Cloud-Org-ID", options.Organization);
+
+		if (options.IsCloud)
+			httpClient.DefaultRequestHeaders.Add("X-Cloud-Org-ID", options.Organization);
+		else
+			httpClient.DefaultRequestHeaders.Add("X-Org-ID", options.Organization);
+
 		if (options.LanguageTag is not null)
 			httpClient.DefaultRequestHeaders.Add("Accept-Language", options.LanguageTag);
 	}
@@ -1020,11 +1025,12 @@ public sealed class YandexTrackerClient : IYandexTrackerClient
 		CancellationToken cancellationToken = default)
 	{
 		var paginationSettings = customPaginationSettings
-		                         ?? _options.CurrentValue.DefaultPaginationSettings
-		                         ?? DefaultPaginationSettings;
+								 ?? _options.CurrentValue.DefaultPaginationSettings
+								 ?? DefaultPaginationSettings;
 
 		var pageNumber = paginationSettings.StartPage - 1;
 		var totalPageCount = 1;
+		var totalItemCount = 0;
 
 		var result = new List<TResult>();
 		do
@@ -1054,6 +1060,10 @@ public sealed class YandexTrackerClient : IYandexTrackerClient
 			{
 				totalPageCount = Convert.ToInt32(headerValue.First(), CultureInfo.InvariantCulture);
 			}
+			if (response.Headers.TryGetValues(TotalItemHeaderName, out var headerTotalItemCountValue))
+			{
+				totalItemCount = Convert.ToInt32(headerTotalItemCountValue.First(), CultureInfo.InvariantCulture);
+			}
 		} while (
 			pageNumber < totalPageCount
 			&& (paginationSettings.MaxPageRequestCount is null || pageNumber < paginationSettings.MaxPageRequestCount));
@@ -1063,7 +1073,8 @@ public sealed class YandexTrackerClient : IYandexTrackerClient
 			StartPage = paginationSettings.StartPage,
 			FetchedPages = pageNumber,
 			TotalPages = totalPageCount,
-			Values = result
+			Values = result,
+			TotalItems = totalItemCount
 		};
 	}
 

@@ -30,7 +30,7 @@ internal class EnumWithEnumMemberAttributeJsonConverter<T> : JsonConverter<T> wh
 {
 	public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
 	{
-		string? enumString = reader.GetString();
+		var enumString = reader.GetString();
 		for (var i = 0; i < typeToConvert.GetFields().Length; i++)
 		{
 			var field = typeToConvert.GetFields()[i];

@@ -20,4 +20,5 @@ public sealed record YandexTrackerClientOptions
 	public required string OAuthToken { get; set; }
 	public required string Organization { get; set; }
 	public string? LanguageTag { get; set; }
+	public bool IsCloud { get; init; }
 }

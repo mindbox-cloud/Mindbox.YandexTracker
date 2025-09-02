@@ -41,6 +41,12 @@ public record YandexTrackerCollectionResponse<TItem>
 	public int TotalPages { get; init; }
 
 	/// <summary>
+	/// Общее количество элементов.
+	/// Значение берется из хедера X-Total-Count.
+	/// </summary>
+	public int TotalItems { get; init; }
+
+	/// <summary>
 	/// Коллекция элементов типа <typeparamref name="TItem"/>, содержащихся в текущем ответе.
 	/// </summary>
 	public IReadOnlyList<TItem> Values { get; init; } = [];

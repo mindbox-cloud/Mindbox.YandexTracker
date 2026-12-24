@@ -11,6 +11,7 @@
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <AnalysisMode>AllEnabledByDefault</AnalysisMode>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <NoWarn>$(NoWarn);CA1860;IDE0305;IDE0370</NoWarn>
   </PropertyGroup>
   <PropertyGroup>
     <VersionMajor>9</VersionMajor>
